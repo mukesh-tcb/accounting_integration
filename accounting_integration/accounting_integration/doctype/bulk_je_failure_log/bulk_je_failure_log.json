@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-02-18 11:37:37.092382",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "je_payload",
+  "error_message",
+  "status",
+  "retry",
+  "journal_entry_created"
+ ],
+ "fields": [
+  {
+   "fieldname": "je_payload",
+   "fieldtype": "JSON",
+   "label": "Journal Entry Data"
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Long Text",
+   "label": "Error Message"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nFailed\nResolved"
+  },
+  {
+   "fieldname": "retry",
+   "fieldtype": "Button",
+   "label": "Retry"
+  },
+  {
+   "fieldname": "journal_entry_created",
+   "fieldtype": "Link",
+   "label": "Journal Entry Created",
+   "options": "Journal Entry"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-18 11:37:50.791877",
+ "modified_by": "Administrator",
+ "module": "Accounting Integration",
+ "name": "Bulk JE Failure Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

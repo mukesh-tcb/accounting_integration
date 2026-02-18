@@ -34,8 +34,17 @@ def process_bulk_entries(entries):
             result["journal_entry"] = doc.name
 
         except Exception as e:
+            error_msg = str(e)
+            log = frappe.get_doc({
+                "doctype": "Bulk JE Failure Log",
+                "je_payload": frappe.as_json(entry),
+                "error_message": error_msg,
+                "status": "Failed"
+            })
+            log.insert(ignore_permissions=True)
+
             result["status"] = "failed"
-            result["error"] = str(e)
+            result["error"] = error_msg
 
         results.append(result)
 

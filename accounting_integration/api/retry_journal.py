@@ -26,7 +26,7 @@ def retry_failed_journal(log_name):
         doc.submit()
 
         log.status = "Resolved"
-        log.journal_entry = doc.name
+        log.journal_entry_created = doc.name
         log.error_message = None
         log.save(ignore_permissions=True)
 
